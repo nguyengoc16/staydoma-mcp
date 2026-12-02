@@ -1,0 +1,25 @@
+name: domastay-mcp
+
+services:
+  mcp:
+    build: .
+    env_file: .env.mcp
+    environment:
+      DOMASTAY_MCP_API_BASE_URL: http://api:8000
+      DOMASTAY_MCP_HOST: 0.0.0.0
+      DOMASTAY_MCP_PORT: "8002"
+    command: ["python", "-m", "staydoma_mcp"]
+    ports:
+      - "127.0.0.1:8002:8002"
+    networks: [domastay-api]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health/ready', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+networks:
+  domastay-api:
+    external: true
+    name: ${DOMASTAY_MCP_DOCKER_NETWORK:-domastay_default}

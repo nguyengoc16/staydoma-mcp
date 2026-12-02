@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "domastay": {
+      "type": "http",
+      "url": "http://127.0.0.1:8002/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DOMASTAY_MCP_CLIENT_TOKEN}"
+      },
+      "tools": ["*"]
+    }
+  }
+}

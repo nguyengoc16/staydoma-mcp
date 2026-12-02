@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "DomaStay MCP (HTTP)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "staydoma_mcp",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "envFile": "${workspaceFolder}/.env.mcp",
+      "preLaunchTask": "MCP: sync dependencies",
+      "justMyCode": true
+    }
+  ]
+}

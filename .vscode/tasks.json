@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MCP: sync dependencies",
+      "type": "shell",
+      "command": "uv sync --frozen --extra mcp",
+      "problemMatcher": []
+    }
+  ]
+}

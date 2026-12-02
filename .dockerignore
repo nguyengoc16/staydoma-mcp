@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+.env.mcp
+.env.*
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+.vscode

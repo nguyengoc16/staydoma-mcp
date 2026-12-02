@@ -1,0 +1,32 @@
+[project]
+name = "stay-doma-mcp"
+version = "0.1.0"
+description = "Authenticated read-only Streamable HTTP MCP adapter for DomaStay"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["pydantic-settings>=2.7,<3"]
+
+[project.optional-dependencies]
+mcp = ["fastmcp==4.2.0", "httpx>=0.28,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "staydoma_mcp"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
